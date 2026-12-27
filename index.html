@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Особиста добірка блогів про LLM, машинне навчання та AI-інженерію.">
+  <meta name="theme-color" content="#f6f7f1">
+  <title>Читальня AI</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="signal" viewBox="0 0 24 24">
+      <path d="M3 12h4l3-6 4 12 3-6h4"/>
+    </symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24">
+      <path d="M6 18 18 6M8 6h10v10"/>
+    </symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24">
+      <path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4V5Z"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M19.9 15.5A8.2 8.2 0 0 1 8.5 4.1 8.5 8.5 0 1 0 19.9 15.5Z"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+    </symbol>
+    <symbol id="search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#catalog">До списку блогів</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="wordmark" href="./" aria-label="Читальня AI, головна">
+        <span class="mark"><svg aria-hidden="true"><use href="#signal"/></svg></span>
+        <span>Читальня <span class="ai-label">AI</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="favorites-button" type="button" aria-pressed="false" hidden>
+          <svg aria-hidden="true"><use href="#bookmark"/></svg>
+          <span>Обране</span><span class="favorite-count" aria-hidden="true" hidden></span>
+        </button>
+        <button class="icon-button theme-button" type="button" aria-label="Увімкнути темну тему" hidden>
+          <svg aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-visual" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1 id="site-title">Твоя <span>AI-читальня</span></h1>
+        <p>Блоги про мовні моделі, машинне<br class="desktop-break"> навчання та AI-інженерію.</p>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-top">
+        <div>
+          <h2 id="catalog-title" tabindex="-1"><span class="catalog-heading">Усі блоги</span> <span class="catalog-count">17</span></h2>
+        </div>
+        <label class="search-field" hidden>
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <span class="sr-only">Пошук блогів</span>
+          <input id="blog-search" type="search" placeholder="Знайти блог…" autocomplete="off">
+        </label>
+      </div>
+      <div class="filters" role="group" aria-label="Категорія блогів" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">Усі</button>
+        <button type="button" data-filter="authors" aria-pressed="false">Автори</button>
+        <button type="button" data-filter="teams" aria-pressed="false">Команди</button>
+        <button type="button" data-filter="uk" aria-pressed="false">Українською</button>
+      </div>
+      <p class="notice" role="status" hidden></p>
+      <p class="sr-only" id="result-status" role="status"></p>
+      <section class="blog-group" data-category="authors" aria-labelledby="group-authors">
+        <h3 class="group-title" id="group-authors">Особисті блоги <span class="group-count" aria-hidden="true">7</span></h3>
+        <ul class="blog-grid">
+          <li class="blog" data-blog="lilian">
+            <div class="card-top">
+              <span class="monogram lilac" aria-hidden="true">LW</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Lil’Log" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://lilianweng.github.io/">Lil’Log <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Lilian Weng · Дослідження LLM, навчання моделей та AI-агенти.</p>
+          </li>
+          <li class="blog" data-blog="karpathy">
+            <div class="card-top">
+              <span class="monogram peach" aria-hidden="true">AK</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Andrej Karpathy" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://karpathy.bearblog.dev/blog/">Andrej Karpathy <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Нейромережі, великі мовні моделі та пояснення з перших принципів.</p>
+            <a class="archive-link" href="https://karpathy.github.io/" aria-label="Архів блогу · Andrej Karpathy">Архів блогу <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          </li>
+          <li class="blog" data-blog="ahead">
+            <div class="card-top">
+              <span class="monogram lime" aria-hidden="true">SR</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Ahead of AI" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://magazine.sebastianraschka.com/archive">Ahead of AI <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Sebastian Raschka · Розбір досліджень LLM і практична реалізація моделей.</p>
+          </li>
+          <li class="blog" data-blog="chip">
+            <div class="card-top">
+              <span class="monogram rose" aria-hidden="true">CH</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Chip Huyen" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://huyenchip.com/blog/">Chip Huyen <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Проєктування ML-систем, MLOps і запуск LLM у продакшні.</p>
+          </li>
+          <li class="blog" data-blog="simon">
+            <div class="card-top">
+              <span class="monogram blue" aria-hidden="true">SW</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Simon Willison’s Weblog" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://simonwillison.net/">Simon Willison’s Weblog <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Щоденні експерименти з LLM, інструменти для розробників і Python.</p>
+          </li>
+          <li class="blog" data-blog="jay">
+            <div class="card-top">
+              <span class="monogram lime" aria-hidden="true">JA</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Jay Alammar" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://newsletter.languagemodels.co/archive">Jay Alammar <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Ілюстровані пояснення трансформерів, ембедингів і мовних моделей.</p>
+            <a class="archive-link" href="https://jalammar.github.io/" aria-label="Архів блогу · Jay Alammar">Архів блогу <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          </li>
+          <li class="blog" data-blog="olah">
+            <div class="card-top">
+              <span class="monogram lilac" aria-hidden="true">CO</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Chris Olah" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://colah.github.io/">Chris Olah <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Візуальні пояснення внутрішньої роботи нейромереж та інтерпретованість.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="blog-group" data-category="teams" aria-labelledby="group-teams">
+        <h3 class="group-title" id="group-teams">Інженерні блоги <span class="group-count" aria-hidden="true">9</span></h3>
+        <ul class="blog-grid">
+          <li class="blog" data-blog="anthropic">
+            <div class="card-top">
+              <span class="monogram peach" aria-hidden="true">A</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Anthropic Engineering" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://www.anthropic.com/engineering">Anthropic Engineering <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>AI-агенти, контекст, робота з інструментами й оцінювання моделей.</p>
+          </li>
+          <li class="blog" data-blog="openai">
+            <div class="card-top">
+              <span class="monogram sage" aria-hidden="true">OA</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · OpenAI Blog" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://openai.com/news/">OpenAI Blog <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Дослідження, безпека та новини лабораторії.</p>
+          </li>
+          <li class="blog" data-blog="openai-engineering">
+            <div class="card-top">
+              <span class="monogram sage" aria-hidden="true">OE</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · OpenAI Engineering" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://openai.com/news/engineering/">OpenAI Engineering <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Інфраструктура, ефективність та інженерія систем у масштабі.</p>
+          </li>
+          <li class="blog" data-blog="deepmind">
+            <div class="card-top">
+              <span class="monogram blue" aria-hidden="true">DM</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Google DeepMind" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://deepmind.google/blog/">Google DeepMind <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Gemini, мультимодальні моделі та застосування AI в науці.</p>
+          </li>
+          <li class="blog" data-blog="research">
+            <div class="card-top">
+              <span class="monogram lilac" aria-hidden="true">GR</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Google Research" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://research.google/blog/">Google Research <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Роботи Google з машинного навчання, алгоритмів та інших напрямів.</p>
+          </li>
+          <li class="blog" data-blog="nvidia">
+            <div class="card-top">
+              <span class="monogram lime" aria-hidden="true">NV</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · NVIDIA Technical Blog" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://developer.nvidia.com/blog/">NVIDIA Technical Blog <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>GPU, інференс, квантизація та масштабування тренування.</p>
+          </li>
+          <li class="blog" data-blog="hf">
+            <div class="card-top">
+              <span class="monogram yellow" aria-hidden="true">HF</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Hugging Face Blog" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://huggingface.co/blog">Hugging Face Blog <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Відкриті моделі, нові релізи та практичні туторіали.</p>
+          </li>
+          <li class="blog" data-blog="databricks">
+            <div class="card-top">
+              <span class="monogram rose" aria-hidden="true">DB</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Databricks Blog" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://www.databricks.com/blog">Databricks Blog <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Інфраструктура даних, RAG, fine-tuning та розгортання моделей.</p>
+          </li>
+          <li class="blog" data-blog="aws">
+            <div class="card-top">
+              <span class="monogram peach" aria-hidden="true">AWS</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · AWS Machine Learning Blog" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://aws.amazon.com/blogs/machine-learning/">AWS Machine Learning Blog <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Пайплайни, AI-агенти та розгортання моделей у хмарі.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="blog-group" data-category="uk" aria-labelledby="group-uk">
+        <h3 class="group-title" id="group-uk">Українською <span class="group-count" aria-hidden="true">1</span></h3>
+        <ul class="blog-grid">
+          <li class="blog" data-blog="mirror">
+            <div class="card-top">
+              <span class="monogram blue" aria-hidden="true">MC</span>
+              <button class="icon-button pin-button" type="button" aria-label="В обране · Блог Mirror Code" aria-pressed="false" hidden>
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+              </button>
+            </div>
+            <h4><a class="blog-link" href="https://mirrorcode.com/uk/blog/">Блог Mirror Code <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h4>
+            <p>Посібники про AI-агентів, інтеграцію LLM та автоматизацію.</p>
+          </li>
+        </ul>
+      </section>
+      <div class="empty-state" hidden>
+        <p></p>
+        <button type="button"></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
